@@ -1,0 +1,42 @@
+/* Shared motion. Everything here waits for html[data-motion="on"], set by MotionController,
+   so content is never hidden without JavaScript or when a visitor prefers less motion. */
+:root { --ease: cubic-bezier(.2, .8, .2, 1); --tx: 0; --ty: 0; interpolate-size: allow-keywords; }
+
+@keyframes reveal-rise { from { opacity: 0; translate: 0 38px; } }
+@keyframes reveal-left { from { opacity: 0; translate: -56px 0; } }
+@keyframes reveal-right { from { opacity: 0; translate: 56px 0; } }
+@keyframes reveal-zoom { from { opacity: 0; scale: .9; translate: 0 26px; } }
+@keyframes shimmer { to { background-position: 200% 0; } }
+@keyframes scroll-progress { from { scale: 0 1; } }
+
+@media screen {
+  html[data-motion="on"] [data-reveal]:not([data-reveal="stagger"], [data-reveal="steps"], [data-reveal="draw"], [data-shown]),
+  html[data-motion="on"] :is([data-reveal="stagger"], [data-reveal="steps"]) > :not([data-shown]) { opacity: 0; }
+
+  html[data-motion="on"] [data-reveal][data-shown=""]:not([data-reveal="stagger"], [data-reveal="steps"], [data-reveal="draw"]) { animation: reveal-rise .8s var(--delay, 0ms) var(--ease) backwards; }
+  html[data-motion="on"] [data-reveal="left"][data-shown=""] { animation-name: reveal-left !important; }
+  html[data-motion="on"] [data-reveal="right"][data-shown=""] { animation-name: reveal-right !important; }
+  html[data-motion="on"] [data-reveal="zoom"][data-shown=""] { animation-name: reveal-zoom !important; }
+  html[data-motion="on"] :is([data-reveal="stagger"], [data-reveal="steps"]) > [data-shown=""] { animation: reveal-rise .7s var(--delay, 0ms) var(--ease) backwards; }
+}
+
+html[data-motion="on"] .gradient-text { background-image: linear-gradient(95deg, #2F8BFF, #9A5BFF 25%, #38BDF8 50%, #9A5BFF 75%, #2F8BFF); background-size: 200% 100%; animation: shimmer 7s linear infinite; }
+
+/* Light sweeps across a button on hover */
+.button { overflow: hidden; }
+.button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / .38) 50%, transparent 65%); translate: -110% 0; pointer-events: none; }
+html[data-motion="on"] .button:hover::after { translate: 110% 0; transition: translate .65s ease-out; }
+html[data-motion="on"] .button:active { scale: .97; }
+
+/* 3D tilt towards the cursor */
+html[data-motion="on"] [data-pointer="tilt"] { transform: perspective(900px) rotateX(calc(var(--ty) * -5deg)) rotateY(calc(var(--tx) * 6deg)); transition: transform .3s ease-out, box-shadow .3s; }
+
+/* Questions open smoothly where the browser supports it */
+html[data-motion="on"] details::details-content { height: 0; overflow: clip; transition: height .35s var(--ease), content-visibility .35s allow-discrete; }
+html[data-motion="on"] details[open]::details-content { height: auto; }
+
+/* Reading progress under the header */
+.progress { position: absolute; left: 0; bottom: -1px; width: 100%; height: 3px; background: linear-gradient(90deg, var(--blue), var(--purple)); transform-origin: 0 50%; scale: 0 1; }
+@supports (animation-timeline: scroll()) {
+  html[data-motion="on"] .progress { scale: 1 1; animation: scroll-progress linear both; animation-timeline: scroll(root); }
+}

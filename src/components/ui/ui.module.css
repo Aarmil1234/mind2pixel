@@ -1,0 +1,9 @@
+.wave { position: absolute; left: 0; z-index: 1; width: 100%; max-width: none; height: clamp(36px, 7.5vw, 112px); pointer-events: none; }
+.bottom { bottom: -1px; }
+.top { bottom: calc(100% - 1px); }
+
+/* The curve breathes in browsers that can animate paths; elsewhere it stays still. */
+html[data-motion="on"] .moving { animation: swell 9s ease-in-out infinite alternate; }
+html[data-motion="on"] .echo { animation: swell-echo 7s ease-in-out infinite alternate; }
+@keyframes swell { to { d: path("M0 52C240 74 520 104 800 76S1270 60 1440 84V121H0Z"); } }
+@keyframes swell-echo { from { d: path("M0 60C240 104 520 48 800 26S1270 20 1440 88V121H0Z"); } to { d: path("M0 34C240 44 520 92 800 58S1270 32 1440 62V121H0Z"); } }
