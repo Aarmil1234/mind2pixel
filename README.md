@@ -1,96 +1,62 @@
-# Mind2Pixel Website
+<div align="center">
 
-**We Build. We Manage. We Automate.**
+<img src="public/og.png" alt="Mind2Pixel" width="720">
 
-The multi-page website of [Mind2Pixel](https://mind2pixel.in), a digital agency in Ahmedabad, India, offering website development, SEO (including AEO and GEO), social media management and marketing, and WhatsApp automation.
+# Mind2Pixel
 
-![Mind2Pixel logo and tagline](public/og.png)
+### We Build. We Manage. We Automate.
 
-## Features
+**Your Business Deserves a Powerful Digital Presence.**
 
-- **Static and SEO-ready:** every page is exported as HTML with its own title, description, canonical URL and structured data, plus a sitemap and `robots.txt`.
-- **Interactive:** scroll animations, 3D card hover, a cursor pixel trail, an SEO/AEO/GEO search demo and a WhatsApp chat demo.
-- **Accessible motion:** animations respect the visitor's reduced-motion setting and can be turned off in the footer. Content stays readable without JavaScript.
-- **Responsive:** layouts for phones, tablets and desktops.
-- **Enquiry form:** sends through EmailJS, with WhatsApp as a fallback if sending fails.
+[Website](https://mind2pixel.in) · [WhatsApp](https://wa.me/916354920939) · [Email](mailto:info@mind2pixel.in) · [Instagram](https://www.instagram.com/Mind2pixel) · [LinkedIn](https://www.linkedin.com/in/mind2pixel/)
 
-## Tech stack
+</div>
 
-| Area | Used |
+## About us
+
+Mind2Pixel is a digital agency based in Ahmedabad, Gujarat, working with businesses across India. We help them build a strong digital foundation through innovative technology, creative marketing and intelligent automation.
+
+We don't just deliver digital services. We create solutions designed around your business goals.
+
+## Our services
+
+| Service | What we do |
 |---|---|
-| Framework | Next.js 16 (App Router, static export), React 19 |
-| Language | TypeScript |
-| Styling and animation | CSS Modules and plain CSS, no animation library |
-| Icons | Lucide |
-| Forms | EmailJS |
-| Hosting | Configured for Netlify |
+| 💻 **Website Development** | Professional, responsive websites, from WordPress and Shopify to custom development |
+| 🔍 **SEO, AEO & GEO** | Helping your business get found on Google, in direct answers and in AI search tools |
+| 📱 **Social Media Management & Marketing** | Strategy, creative content, account management and paid campaigns |
+| 💬 **WhatsApp Automation** | Automated replies, lead capture, follow-ups and reminders on WhatsApp Business Platform |
 
-## Getting started
+## Our projects
 
-You need Node.js 20.9 or later.
+| Project | Industry | What we built |
+|---|---|---|
+| **[Keshav Interior](https://keshavinterior.com/)** | Interior design | WordPress website presenting residential and commercial interior services |
+| **Amul Catalog** | Dairy and food | React product catalogue covering Amul's product range, for signed-in users |
+| **[Vulcal](https://vulcal.com/)** | Fashion and ethnic wear | Shopify store for an ethnic wear boutique |
+| **NCEL Trading Platform** | Co-operative exports | React trading platform for National Cooperative Exports Limited |
+| **[Akshar Packaging](https://aksharpackaging.com/)** | Packaging and manufacturing | WordPress website showcasing products and industry applications |
+| **[Queueless](https://queueless.co.in/)** | Healthcare | React website for a hospital appointment and queue management system |
+| **[Sayaji Tempo](https://sayajitempo.com/)** | Commercial vehicles | WordPress website for a Force Motors authorised dealer in Vadodara |
 
-```bash
-git clone https://github.com/Aarmil1234/mind2pixel.git
-cd mind2pixel
-npm install
-npm run dev
-```
+<p align="center">
+  <a href="https://keshavinterior.com/"><img src="public/work/keshav.webp" alt="Keshav Interior website" width="48%"></a>
+  <a href="https://vulcal.com/"><img src="public/work/vulcal.webp" alt="Vulcal online store" width="48%"></a>
+</p>
+<p align="center">
+  <a href="https://aksharpackaging.com/"><img src="public/work/akshar.webp" alt="Akshar Packaging website" width="48%"></a>
+  <a href="https://queueless.co.in/"><img src="public/work/queueless.webp" alt="Queueless website" width="48%"></a>
+</p>
 
-Then open <http://localhost:3000>.
+## Contact us
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Starts the local development server |
-| `npm run build` | Creates the production site in `out/` |
-| `npm run typecheck` | Checks the TypeScript types |
+**Ready to grow your business?** Tell us what you need.
 
-## Project structure
+- 📞 **Phone / WhatsApp:** [+91 63549 20939](https://wa.me/916354920939)
+- ✉️ **Email:** [info@mind2pixel.in](mailto:info@mind2pixel.in)
+- 🌐 **Website:** [mind2pixel.in](https://mind2pixel.in)
+- 📍 **Location:** Ahmedabad, Gujarat, India
 
-```text
-public/            Images, portfolio screenshots and redirects
-scripts/           Post-build step
-src/
-├── app/           Pages, global styles, sitemap and robots
-├── components/
-│   ├── layout/    Header, footer and WhatsApp button
-│   ├── motion/    Animation controller, on/off switch and pixel trail
-│   ├── sections/  Page sections such as heroes, FAQs and the contact form
-│   ├── ui/        Small shared pieces
-│   └── visuals/   Illustrations and interactive demos
-├── content/       All website text and settings
-└── lib/           SEO, analytics and motion helpers
-```
+---
 
-## Editing content
-
-| To change | Edit |
-|---|---|
-| Phone, email, social links, EmailJS IDs | `src/content/site.ts` |
-| Homepage copy | `src/content/home.ts` |
-| Services | `src/content/services.ts` |
-| Portfolio | `src/content/projects.ts`, with screenshots in `public/work/` |
-| Testimonials (hidden while empty) | `testimonials` in `src/content/home.ts` |
-| Blog | Add a file in `src/content/posts/` and list it in `index.ts` |
-| Old URL redirects | `public/_redirects` |
-
-### Adding animation
-
-- Add `data-reveal` to animate an element as it scrolls into view. Values: `rise`, `left`, `right`, `zoom`, or `stagger` on a parent to animate its children in turn.
-- Add `data-pointer="tilt"` for the 3D hover effect.
-- Shared effects are in `src/app/animations.css`. Effects for one section are in that section's CSS module.
-
-## Configuration
-
-**Enquiry form:** the service, template and public key IDs are in `src/content/site.ts`. The recipient is set in the EmailJS template's "To Email" field, not in this code. EmailJS public keys are meant to be visible in the browser; never commit the private key.
-
-**Google Analytics 4 (optional):** set `NEXT_PUBLIC_GA_ID` before building. It turns on tracking for WhatsApp, phone, email and form events.
-
-## Deployment
-
-`netlify.toml` already holds the build settings, so on Netlify you only need to import this repository. On other static hosts, run `npm run build` and upload the `out/` folder. The redirects in `public/_redirects` use Netlify's format and may need setting up again elsewhere.
-
-## Contact
-
-[mind2pixel.in](https://mind2pixel.in) · [info@mind2pixel.in](mailto:info@mind2pixel.in)
-
-© Mind2Pixel. All rights reserved.
+<p align="center">© Mind2Pixel. All rights reserved.</p>
